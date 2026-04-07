@@ -40,7 +40,6 @@ v1 = GroupBy(
     keys=["card1"],
     online=True,
     aggregations=[
-        Aggregation(input_column="TransactionAmt", operation=Operation.SUM, windows=window_sizes),
         Aggregation(input_column="TransactionAmt", operation=Operation.COUNT, windows=window_sizes),
         Aggregation(input_column="TransactionAmt", operation=Operation.AVERAGE, windows=window_sizes),
         Aggregation(input_column="TransactionAmt", operation=Operation.VARIANCE, windows=window_sizes),
@@ -56,5 +55,6 @@ v1 = GroupBy(
         Aggregation(input_column="D4", operation=Operation.AVERAGE, windows=window_sizes),
         Aggregation(input_column="D10", operation=Operation.AVERAGE, windows=window_sizes),
         Aggregation(input_column="D15", operation=Operation.AVERAGE, windows=window_sizes),
+        Aggregation(input_column="D15", operation=Operation.MIN, windows=window_sizes),
     ],
 )
