@@ -1,8 +1,6 @@
 """
-Chronon GroupBy: Transaction-level aggregations for fraud detection.
-
-Aggregates transaction data by card1 (card identifier) over rolling windows.
-This is the baseline — add more aggregations, keys, and windows to improve AUC-PR.
+Chronon GroupBy: Card1-keyed transaction aggregations.
+Proven config from private task: C1/C14 variance + D1 MIN = best signals.
 """
 
 from ai.chronon.api.ttypes import Source, EventSource
@@ -22,7 +20,8 @@ source = Source(
             selects=select(
                 "card1",
                 "TransactionAmt",
-                "isFraud",
+                "C1", "C13", "C14",
+                "D1", "D4", "D10", "D15",
             ),
             time_column="ts",
         ),
@@ -41,20 +40,21 @@ v1 = GroupBy(
     keys=["card1"],
     online=True,
     aggregations=[
-        Aggregation(
-            input_column="TransactionAmt",
-            operation=Operation.SUM,
-            windows=window_sizes,
-        ),
-        Aggregation(
-            input_column="TransactionAmt",
-            operation=Operation.COUNT,
-            windows=window_sizes,
-        ),
-        Aggregation(
-            input_column="TransactionAmt",
-            operation=Operation.AVERAGE,
-            windows=window_sizes,
-        ),
+        Aggregation(input_column="TransactionAmt", operation=Operation.SUM, windows=window_sizes),
+        Aggregation(input_column="TransactionAmt", operation=Operation.COUNT, windows=window_sizes),
+        Aggregation(input_column="TransactionAmt", operation=Operation.AVERAGE, windows=window_sizes),
+        Aggregation(input_column="TransactionAmt", operation=Operation.VARIANCE, windows=window_sizes),
+        Aggregation(input_column="TransactionAmt", operation=Operation.MIN, windows=window_sizes),
+        Aggregation(input_column="TransactionAmt", operation=Operation.MAX, windows=window_sizes),
+        Aggregation(input_column="C1", operation=Operation.AVERAGE, windows=window_sizes),
+        Aggregation(input_column="C1", operation=Operation.VARIANCE, windows=window_sizes),
+        Aggregation(input_column="C13", operation=Operation.AVERAGE, windows=window_sizes),
+        Aggregation(input_column="C14", operation=Operation.AVERAGE, windows=window_sizes),
+        Aggregation(input_column="C14", operation=Operation.VARIANCE, windows=window_sizes),
+        Aggregation(input_column="D1", operation=Operation.AVERAGE, windows=window_sizes),
+        Aggregation(input_column="D1", operation=Operation.MIN, windows=window_sizes),
+        Aggregation(input_column="D4", operation=Operation.AVERAGE, windows=window_sizes),
+        Aggregation(input_column="D10", operation=Operation.AVERAGE, windows=window_sizes),
+        Aggregation(input_column="D15", operation=Operation.AVERAGE, windows=window_sizes),
     ],
 )
