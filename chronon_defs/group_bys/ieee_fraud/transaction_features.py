@@ -29,9 +29,9 @@ source = Source(
 )
 
 window_sizes = [
+    Window(length=1, timeUnit=TimeUnit.DAYS),
     Window(length=3, timeUnit=TimeUnit.DAYS),
     Window(length=7, timeUnit=TimeUnit.DAYS),
-    Window(length=14, timeUnit=TimeUnit.DAYS),
     Window(length=30, timeUnit=TimeUnit.DAYS),
 ]
 
